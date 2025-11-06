@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Comunicados Oficiais — Comunidade The Way</title>
+
+  <style>
+    :root{
+      --green1:#0f7d00;
+      --green2:#1fbf00;
+      --bg:#f4f4f4;
+      --card:#fff;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:var(--bg);
+    }
+
+    header{
+      background:var(--green1);
+      color:white;
+      text-align:center;
+      padding:25px 15px;
+    }
+
+    /* NAV */
+    nav{
+      background:var(--green2);
+      padding:12px 0;
+      position:sticky;
+      top:0;
+      z-index:200;
+    }
+    .nav-container{
+      max-width:1100px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 15px;
+    }
+    .nav-left a{
+      color:white;
+      font-size:17px;
+      margin-right:18px;
+      font-weight:bold;
+      text-decoration:none;
+    }
+    .nav-right{
+      display:flex;
+      gap:15px;
+      color:white;
+      align-items:center;
+      font-weight:bold;
+    }
+    .nav-right button{
+      background:none;
+      border:2px solid white;
+      color:white;
+      padding:6px 14px;
+      cursor:pointer;
+      border-radius:5px;
+    }
+    .nav-right button:hover{
+      background:white;
+      color:var(--green1);
+    }
+
+    /* CONTEÚDO */
+    .container{
+      max-width:900px;
+      background:var(--card);
+      margin:25px auto;
+      padding:25px;
+      border-radius:10px;
+      box-shadow:0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    h2{ color:var(--green1); }
+
+    .comunicado{
+      background:#e6ffe6;
+      border:1px solid #b6ffb6;
+      padding:15px;
+      border-radius:10px;
+      margin-bottom:20px;
+    }
+
+    .titulo-comunicado{
+      font-weight:bold;
+      font-size:19px;
+      color:#0f7d00;
+      margin-bottom:8px;
+    }
+
+    /* MODAL LOGIN */
+    #modalLogin{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.55);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:500;
+    }
+    .modal-content{
+      width:350px;
+      background:white;
+      padding:25px;
+      border-radius:10px;
+      text-align:center;
+    }
+    .modal-content input{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #ccc;
+      margin-top:10px;
+    }
+    .modal-content button{
+      padding:12px;
+      width:100%;
+      background:var(--green1);
+      color:white;
+      border:none;
+      border-radius:8px;
+      margin-top:15px;
+      cursor:pointer;
+    }
+    .closeBtn{
+      float:right;
+      font-size:20px;
+      cursor:pointer;
+      color:#444;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Comunicados Oficiais do Condomínio</h1>
+  <p>Informações importantes e atualizações da administração</p>
+</header>
+
+<nav>
+  <div class="nav-container">
+    <div class="nav-left">
+      <a href="index.html">Início</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="reclamacoes.html">Reclamações</a>
+      <a href="comunicados.html">Comunicados</a>
+      <a href="guiadomorador.html">Guia do Morador</a>
+    </div>
+    <div class="nav-right">
+      <button id="btnLogin" onclick="abrirLogin()">Login</button>
+      <span id="userArea"></span>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <h2>Comunicados Recentes</h2>
+
+  <div class="comunicado">
+    <p class="titulo-comunicado">Manutenção da Caixa d’Água — 22/11</p>
+    <p>
+      A administração informa que haverá manutenção preventiva na caixa d’água 
+      entre às 13:00 e 18:00. Durante esse período, o fornecimento 
+      de água pode sofrer instabilidades.
+    </p>
+  </div>
+
+  <div class="comunicado">
+    <p class="titulo-comunicado">Aviso de Silêncio — Fim de Ano</p>
+    <p>
+      Pedimos a colaboração de todos para manter o silêncio entre 22:00 e 08:00,
+      especialmente durante o período festivo. 
+      A convivência respeitosa é responsabilidade de todos.
+    </p>
+  </div>
+
+  <div class="comunicado">
+    <p class="titulo-comunicado">Manutenção do Espaço Gourmet</p>
+    <p>
+      O Espaço Gourmet vai passar por reformas para a manutenção dos equipamentos da cozinha.
+      A manutenção ocorrerá do dia 10/11 até 16/11.
+    </p>
+  </div>
+
+</div>
+
+<!-- POP-UP LOGIN -->
+<div id="modalLogin">
+  <div class="modal-content">
+    <span class="closeBtn" onclick="fecharLogin()">×</span>
+    <h3>Entrar</h3>
+
+    <input id="nome" type="text" placeholder="Seu nome completo">
+    <input id="email" type="email" placeholder="Seu e-mail">
+
+    <button onclick="logar()">Entrar</button>
+    <p id="msg" style="color:red;font-weight:bold;margin-top:10px;"></p>
+  </div>
+</div>
+
+<script>
+function abrirLogin(){ document.getElementById("modalLogin").style.display="flex"; }
+function fecharLogin(){ document.getElementById("modalLogin").style.display="none"; }
+
+function logar(){
+  let nome=document.getElementById("nome").value.trim();
+  let email=document.getElementById("email").value.trim();
+  let msg=document.getElementById("msg");
+
+  if(!nome || !email){
+    msg.textContent="Preencha todos os campos!";
+    return;
+  }
+
+  // ✅ VERIFICAR FORMATO DO EMAIL
+  let regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!regexEmail.test(email)){
+    msg.textContent = "Digite um e-mail válido!";
+    return;
+  }
+
+  localStorage.setItem("usuario_nome", nome);
+  localStorage.setItem("usuario_email", email);
+
+  // contador de logins
+  let contador = Number(localStorage.getItem("contador_logins") || 0) + 1;
+  localStorage.setItem("contador_logins", contador);
+
+  atualizarContador();
+
+  msg.style.color="green";
+  msg.textContent="Login realizado!";
+
+  setTimeout(()=>{
+    fecharLogin();
+    mostrarUsuario();
+  },800);
+}
+
+
+function mostrarUsuario(){
+  const nome=localStorage.getItem("usuario_nome");
+  if(nome){
+    document.getElementById("btnLogin").style.display="none";
+    document.getElementById("userArea").innerHTML = `Olá, <strong>${nome}</strong>`;
+
+    const btn=document.createElement("button");
+    btn.textContent="Sair";
+    btn.onclick=logout;
+    document.querySelector(".nav-right").appendChild(btn);
+  }
+}
+
+function logout(){
+  localStorage.removeItem("usuario_nome");
+  localStorage.removeItem("usuario_email");
+  location.reload();
+}
+
+mostrarUsuario();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Comunidade The Way — Fundado por Pedro Vaz De Filippis</title>
+
+  <style>
+    :root{
+      --green1:#0f7d00;
+      --green2:#1fbf00;
+      --bg:#f4f4f4;
+      --card:#fff;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:var(--bg);
+    }
+
+    header{
+      background:var(--green1);
+      color:white;
+      text-align:center;
+      padding:25px 15px;
+    }
+
+    /* NOVO MENU NAV */
+    nav{
+      background:var(--green2);
+      padding:12px 0;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    .nav-container{
+      max-width:1100px;
+      margin:0 auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 15px;
+    }
+
+    .nav-left a{
+      color:white;
+      margin-right:18px;
+      text-decoration:none;
+      font-weight:bold;
+      font-size:17px;
+    }
+
+    .nav-left a:hover{
+      opacity:0.8;
+    }
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      color:white;
+      font-weight:bold;
+    }
+
+    .nav-right button{
+      background:none;
+      border:2px solid white;
+      padding:6px 14px;
+      border-radius:6px;
+      color:white;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    .nav-right button:hover{
+      background:white;
+      color:var(--green1);
+    }
+
+    .container{
+      max-width:900px;
+      margin:25px auto;
+      background:var(--card);
+      padding:25px;
+      border-radius:10px;
+      box-shadow:0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    h2{color:var(--green1)}
+
+    /* CONTADOR */
+    .contador-box{
+      background:#e6ffe6;
+      border:1px solid #b6ffb6;
+      padding:15px;
+      border-radius:8px;
+      margin-top:20px;
+      text-align:center;
+      font-weight:bold;
+      color:#0f7d00;
+      font-size:17px;
+    }
+
+    /* MODAL LOGIN */
+    #modalLogin{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.55);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:2000;
+    }
+
+    .modal-content{
+      background:white;
+      width:350px;
+      padding:25px;
+      border-radius:10px;
+      text-align:center;
+    }
+
+    .modal-content input{
+      width:100%;
+      padding:10px;
+      margin-top:12px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+
+    .modal-content button{
+      width:100%;
+      padding:12px;
+      margin-top:15px;
+      border:none;
+      border-radius:8px;
+      background:var(--green1);
+      color:white;
+      cursor:pointer;
+    }
+
+    .closeBtn{
+      float:right;
+      cursor:pointer;
+      font-size:20px;
+      margin-top:-5px;
+      color:#555;
+    }
+
+    footer{
+      background:var(--green1);
+      color:white;
+      text-align:center;
+      padding:17px;
+      margin-top:25px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Comunidade The Way</h1>
+  <p>Fundado por Pedro Vaz De Filippis</p>
+</header>
+
+<!-- ✅ NOVO MENU TOTALMENTE REFEITO -->
+<nav>
+  <div class="nav-container">
+
+    <div class="nav-left">
+  <a href="index.html">Início</a>
+  <a href="eventos.html">Eventos</a>
+  <a href="reclamacoes.html">Reclamações</a>
+  <a href="comunicados.html">Comunicados</a>
+  <a href="guiadomorador.html">Guia do Morador</a>
+</div>
+
+
+    <div class="nav-right">
+      <button id="btnLogin" onclick="abrirLogin()">Login</button>
+      <span id="userArea"></span>
+      <!-- botão Sair será injetado depois -->
+    </div>
+
+  </div>
+</nav>
+
+<div class="container">
+
+  <h2>😁Objetivo do Site😁</h2>
+  O portal <strong>Comunidade The Way</strong> nasceu com o propósito de transformar o convívio entre os moradores em algo mais transparente, organizado e colaborativo. Aqui, cada pessoa tem voz e pode participar ativamente da construção de um ambiente melhor para todos.
+<br><br>
+Nosso objetivo é centralizar as informações importantes do condomínio, facilitar a comunicação e criar um espaço seguro onde os moradores possam acompanhar eventos oficiais, propor atividades, registrar reclamações, sugerir melhorias e fortalecer o espírito de comunidade.
+<br><br>
+Este site foi desenvolvido especialmente para o condomínio The Way, pensado com cuidado para ser simples, intuitivo e útil no dia a dia — conectando moradores, promovendo ações comunitárias e tornando a convivência mais harmoniosa e organizada.
+
+  <h2>Como cada página funciona</h2>
+  <p>
+    ✅ <strong>Início:</strong> ponto central do portal, onde você encontra informações gerais, estatísticas da comunidade, propósito do site e dados institucionais. É aqui que você entende como tudo funciona e acompanha o crescimento do engajamento dos moradores.
+<br><br>
+✅ <strong>Eventos:</strong> espaço dedicado às atividades do condomínio. Aqui você acompanha mutirões, ações sociais, feiras, encontros e eventos festivos. Moradores logados podem criar seus próprios eventos, atualizando toda a comunidade de forma rápida e eficiente.
+<br><br>
+✅ <strong>Reclamações:</strong> mural aberto e organizado onde cada morador pode registrar problemas, sugestões e melhorias necessárias no condomínio. Todas as mensagens ficam visíveis para que a comunidade acompanhe, discuta e colabore com soluções.
+<br><br>
+✅ <strong>Login Pop-up:</strong> para garantir segurança e identificação adequada, é necessário fazer login para publicar eventos ou reclamações. O processo é rápido, simples e totalmente integrado ao portal, permitindo uma experiência fluida e transparente.
+  </p>
+
+  <h2>Sobre o Fundador</h2>
+  <p>
+    
+    <p>Pedro representa a nova geração de líderes impulsionados pela tecnologia e pela curiosidade. Com uma base acadêmica sólida em andamento no curso de Sistemas de Informação na Universidade Presbiteriana Mackenzie, Pedro combina o rigor formal com uma notável iniciativa autodidata.</p>
+
+    <p>Seu comprometimento com a excelência técnica é evidente nas suas conquistas em capacitação: ele domina ferramentas essenciais, como atestado por seus certificados em Excel e noções iniciais de Power BI. Mais crucialmente, Pedro está na vanguarda da inovação, dedicando-se ativamente ao estudo da Inteligência Artificial com Python, uma habilidade que direciona a visão da empresa para o futuro e a eficiência.</p>
+
+    <p>A fundação desta iniciativa não se baseia apenas em códigos. Pedro possui uma experiência profissional diversificada que lhe confere uma visão 360 graus do mundo corporativo. Suas passagens como Estagiário Administrativo e Estagiário Financeiro o dotaram de noções cruciais sobre organização, gestão de recursos e disciplina. Complementarmente, sua vivência em Vendas aprimorou suas habilidades interpessoais e de comunicação, essenciais para qualquer líder.</p>
+
+</body>
+</html>
+  </p>
+
+  <div class="contador-box">
+    Total de logins realizados: <span id="contadorLogins">0</span>
+  </div>
+
+</div>
+
+<!-- ✅ POP-UP DE LOGIN -->
+<div id="modalLogin">
+  <div class="modal-content">
+    <span class="closeBtn" onclick="fecharLogin()">×</span>
+    <h3>Entrar</h3>
+
+    <input id="nome" type="text" placeholder="Seu nome completo">
+    <input id="email" type="email" placeholder="Seu e-mail">
+
+    <button onclick="logar()">Entrar</button>
+
+    <p id="msg" style="color:red;margin-top:10px;font-weight:bold;"></p>
+  </div>
+</div>
+
+<footer>
+  <p>Contato principal: defilippispedro@gmail.com | (11) 91066-6887</p>
+  <p>Contato secundário: anavazfelipe@gmail.com | (11) 98664-6887</p>
+</footer>
+
+<script>
+/* ✅ MOSTRAR LOGIN */
+function abrirLogin(){
+  document.getElementById("modalLogin").style.display="flex";
+}
+function fecharLogin(){
+  document.getElementById("modalLogin").style.display="none";
+}
+
+/* ✅ LOGIN + CONTADOR + VERIFICAÇÃO DE E-MAIL CADASTRADO */
+function logar(){
+  let nome=document.getElementById("nome").value.trim();
+  let email=document.getElementById("email").value.trim();
+  let msg=document.getElementById("msg");
+
+  if(!nome || !email){
+    msg.textContent="Preencha todos os campos!";
+    return;
+  }
+
+  // ✅ VERIFICAR FORMATO DO EMAIL
+  let regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!regexEmail.test(email)){
+    msg.textContent = "Digite um e-mail válido!";
+    return;
+  }
+
+  // ✅ VERIFICAR SE ESTE EMAIL JÁ FOI CADASTRADO COM OUTRO NOME
+  let usuarios = JSON.parse(localStorage.getItem("usuarios") || "{}");
+  if(usuarios[email] && usuarios[email] !== nome){
+    msg.textContent = `Este e-mail já está vinculado ao nome "${usuarios[email]}".`;
+    return;
+  }
+
+  // ✅ SALVAR NOME E EMAIL DO USUÁRIO
+  localStorage.setItem("usuario_nome", nome);
+  localStorage.setItem("usuario_email", email);
+
+  // ✅ ARMAZENAR NA LISTA DE USUÁRIOS
+  usuarios[email] = nome;
+  localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+  // ✅ CONTADOR DE LOGINS
+  let contador = Number(localStorage.getItem("contador_logins") || 0) + 1;
+  localStorage.setItem("contador_logins", contador);
+
+  atualizarContador();
+
+  msg.style.color="green";
+  msg.textContent="Login realizado!";
+
+  setTimeout(()=>{
+    fecharLogin();
+    mostrarUsuario();
+  },800);
+}
+
+/* ✅ MOSTRAR USUÁRIO NO TOPO */
+function mostrarUsuario(){
+  let nome = localStorage.getItem("usuario_nome");
+  let area = document.getElementById("userArea");
+  let btnLogin = document.getElementById("btnLogin");
+  let navRight = document.querySelector(".nav-right");
+
+  if(nome){
+    btnLogin.style.display="none";
+    area.innerHTML = `Olá, <strong>${nome}</strong>`;
+
+    let btn = document.createElement("button");
+    btn.textContent = "Sair";
+    btn.onclick = logout;
+    navRight.appendChild(btn);
+  }
+}
+
+/* ✅ LOGOUT */
+function logout(){
+  localStorage.removeItem("usuario_nome");
+  localStorage.removeItem("usuario_email");
+  location.reload();
+}
+
+/* ✅ ATUALIZAR CONTADOR */
+function atualizarContador(){
+  let c = localStorage.getItem("contador_logins") || 0;
+  document.getElementById("contadorLogins").textContent = c;
+}
+
+mostrarUsuario();
+atualizarContador();
+</script>
+
+
+</body>
+</html>

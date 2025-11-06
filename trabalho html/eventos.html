@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Eventos — Comunidade The Way</title>
+
+  <style>
+    :root{
+      --green1:#0f7d00;
+      --green2:#1fbf00;
+      --bg:#f4f4f4;
+      --card:#fff;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:var(--bg);
+    }
+
+    header{
+      background:var(--green1);
+      color:white;
+      text-align:center;
+      padding:25px 15px;
+    }
+
+    nav{
+      background:var(--green2);
+      padding:12px 0;
+      position:sticky;
+      top:0;
+      z-index:100;
+    }
+
+    .nav-container{
+      max-width:1100px;
+      margin:0 auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 15px;
+    }
+
+    .nav-left a{
+      color:white;
+      margin-right:18px;
+      font-weight:bold;
+      font-size:17px;
+      text-decoration:none;
+    }
+
+    .nav-right{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      color:white;
+      font-weight:bold;
+    }
+
+    .nav-right button{
+      background:none;
+      border:2px solid white;
+      padding:6px 14px;
+      border-radius:6px;
+      color:white;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    .nav-right button:hover{
+      background:white;
+      color:var(--green1);
+    }
+
+    .container{
+      max-width:900px;
+      background:var(--card);
+      margin:25px auto;
+      padding:25px;
+      border-radius:10px;
+      box-shadow:0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    h2{color:var(--green1)}
+    .event-card{
+      background:#e6ffe6;
+      border:1px solid #b6ffb6;
+      padding:15px;
+      border-radius:10px;
+      margin-bottom:15px;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #ccc;
+      margin-top:10px;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      margin-top:10px;
+      background:var(--green1);
+      border:none;
+      color:white;
+      border-radius:8px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#0c5f00;
+    }
+
+    #modalLogin{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.55);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:2000;
+    }
+
+    .modal-content{
+      background:white;
+      width:350px;
+      padding:25px;
+      border-radius:10px;
+      text-align:center;
+    }
+    .modal-content input{
+      width:100%;
+      padding:10px;
+      margin-top:12px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+    .modal-content button{
+      background:var(--green1);
+      color:white;
+      border:none;
+      padding:12px;
+      width:100%;
+      margin-top:15px;
+      border-radius:8px;
+      cursor:pointer;
+    }
+    .closeBtn{
+      float:right;
+      font-size:20px;
+      cursor:pointer;
+      color:#444;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Eventos da Comunidade</h1>
+    <p>Eventos importantes da nossa comunidade!!</p>
+</header>
+
+<nav>
+  <div class="nav-container">
+
+    <div class="nav-left">
+      <a href="index.html">Início</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="reclamacoes.html">Reclamações</a>
+      <a href="comunicados.html">Comunicados</a>
+      <a href="guiadomorador.html">Guia do Morador</a>
+    </div>
+
+    <div class="nav-right">
+      <button id="btnLogin" onclick="abrirLogin()">Login</button>
+      <span id="userArea"></span>
+    </div>
+
+  </div>
+</nav>
+
+<div class="container">
+  
+  <h2>Eventos Oficiais</h2>
+
+  <div class="event-card">
+    <h3>Limpeza e Fixação da Praça</h3>
+    <p><strong>Local:</strong> Rua Esparta 15</p>
+    <p><strong>Horário:</strong> 09:00</p>
+    <p><strong>Data:</strong> 05/01/2026</p>
+  </div>
+
+  <div class="event-card">
+    <h3>Feira de Doações (Natal)</h3>
+    <p><strong>Local:</strong> The Way — Via 9</p>
+    <p><strong>Horário:</strong> 09:00 às 19:00</p>
+    <p><strong>Data:</strong> 15 e 16/12/2025</p>
+  </div>
+
+  <h2>Adicionar Evento</h2>
+  <div id="formEventos" style="display:none;">
+    <input id="titulo" placeholder="Título do evento">
+    <textarea id="descricao" placeholder="Descrição do evento..."></textarea>
+    <input type="date" id="data">
+    <button onclick="adicionarEvento()">Adicionar Evento</button>
+  </div>
+
+  <h2>Eventos da Comunidade</h2>
+  <div id="listaEventos"></div>
+
+</div>
+
+<!-- LOGIN -->
+<div id="modalLogin">
+  <div class="modal-content">
+    <span class="closeBtn" onclick="fecharLogin()">×</span>
+    <h3>Entrar</h3>
+
+    <input id="nome" type="text" placeholder="Seu nome completo">
+    <input id="email" type="email" placeholder="Seu e-mail">
+
+    <button onclick="logar()">Entrar</button>
+    <p id="msg" style="color:red;margin-top:10px;font-weight:bold;"></p>
+  </div>
+</div>
+
+<script>
+// MODAL
+function abrirLogin(){ document.getElementById("modalLogin").style.display="flex"; }
+function fecharLogin(){ document.getElementById("modalLogin").style.display="none"; }
+
+// LOGIN
+function logar(){
+  let nome=document.getElementById("nome").value.trim();
+  let email=document.getElementById("email").value.trim();
+  let msg=document.getElementById("msg");
+
+  if(!nome || !email){
+    msg.textContent="Preencha todos os campos!";
+    return;
+  }
+
+  // ✅ VERIFICAR FORMATO DO EMAIL
+  let regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!regexEmail.test(email)){
+    msg.textContent = "Digite um e-mail válido!";
+    return;
+  }
+
+  localStorage.setItem("usuario_nome", nome);
+  localStorage.setItem("usuario_email", email);
+
+  // contador de logins
+  let contador = Number(localStorage.getItem("contador_logins") || 0) + 1;
+  localStorage.setItem("contador_logins", contador);
+
+  atualizarContador();
+
+  msg.style.color="green";
+  msg.textContent="Login realizado!";
+
+  setTimeout(()=>{
+    fecharLogin();
+    mostrarUsuario();
+  },800);
+}
+
+
+// MOSTRAR USUÁRIO NA DIREITA
+function mostrarUsuario(){
+  let nome = localStorage.getItem("usuario_nome");
+  let area = document.getElementById("userArea");
+  let btnLogin = document.getElementById("btnLogin");
+  let navRight = document.querySelector(".nav-right");
+
+  if(nome){
+    btnLogin.style.display="none";
+    area.innerHTML = `Olá, <strong>${nome}</strong>`;
+
+    let btn = document.createElement("button");
+    btn.textContent = "Sair";
+    btn.onclick = logout;
+    navRight.appendChild(btn);
+  }
+}
+
+function logout(){
+  localStorage.removeItem("usuario_nome");
+  localStorage.removeItem("usuario_email");
+  location.reload();
+}
+
+mostrarUsuario();
+
+// PERMISSÃO PARA ADICIONAR EVENTOS
+function carregarPermissoes(){
+  if(localStorage.getItem("usuario_nome")){
+    document.getElementById("formEventos").style.display="block";
+  }
+}
+carregarPermissoes();
+
+
+// ✅ ✅ SALVAR EVENTO NO LOCALSTORAGE
+function adicionarEvento(){
+  if(!localStorage.getItem("usuario_nome")){
+    abrirLogin();
+    return;
+  }
+
+  let usuario = localStorage.getItem("usuario_nome");
+  let titulo = document.getElementById("titulo").value;
+  let desc = document.getElementById("descricao").value;
+  let data = document.getElementById("data").value;
+
+  let novoEvento = {
+    titulo: titulo,
+    desc: desc,
+    data: data,
+    usuario: usuario
+  };
+
+  let lista = JSON.parse(localStorage.getItem("eventos")) || [];
+  lista.push(novoEvento);
+  localStorage.setItem("eventos", JSON.stringify(lista));
+
+  adicionarEventoNaTela(novoEvento, true);
+
+  document.getElementById("titulo").value="";
+  document.getElementById("descricao").value="";
+  document.getElementById("data").value="";
+}
+
+// ✅ ✅ MOSTRAR EVENTOS NA TELA
+function adicionarEventoNaTela(ev, prepend=false){
+  let card = document.createElement("div");
+  card.className = "event-card";
+  card.innerHTML = `
+    <h3>${ev.titulo}</h3>
+    <p>${ev.desc}</p>
+    <p><strong>Data:</strong> ${ev.data}</p>
+    <p><em>Adicionado por (${ev.usuario})</em></p>
+  `;
+
+  if(prepend){
+    document.getElementById("listaEventos").prepend(card);
+  }else{
+    document.getElementById("listaEventos").appendChild(card);
+  }
+}
+
+// ✅ ✅ CARREGAR EVENTOS SALVOS AO ABRIR A PÁGINA
+function carregarEventosSalvos(){
+  let lista = JSON.parse(localStorage.getItem("eventos")) || [];
+  lista.forEach(ev => adicionarEventoNaTela(ev));
+}
+
+carregarEventosSalvos();
+
+</script>
+
+</body>
+</html>

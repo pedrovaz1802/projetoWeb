@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Guia do Morador — Comunidade The Way</title>
+
+  <style>
+    :root{
+      --green1:#0f7d00;
+      --green2:#1fbf00;
+      --bg:#f4f4f4;
+      --card:#fff;
+    }
+
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:var(--bg);
+    }
+
+    header{
+      background:var(--green1);
+      color:white;
+      text-align:center;
+      padding:25px 15px;
+    }
+
+    /* NAV */
+    nav{
+      background:var(--green2);
+      padding:12px 0;
+      position:sticky;
+      top:0;
+      z-index:200;
+    }
+
+    .nav-container{
+      max-width:1100px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 15px;
+    }
+
+    .nav-left a{
+      color:white;
+      font-size:17px;
+      margin-right:18px;
+      font-weight:bold;
+      text-decoration:none;
+    }
+    .nav-right{
+      display:flex;
+      gap:15px;
+      color:white;
+      align-items:center;
+      font-weight:bold;
+    }
+    .nav-right button{
+      background:none;
+      border:2px solid white;
+      color:white;
+      padding:6px 14px;
+      cursor:pointer;
+      border-radius:5px;
+    }
+
+    /* CONTAINER */
+    .container{
+      max-width:900px;
+      margin:25px auto;
+      background:var(--card);
+      padding:25px;
+      border-radius:10px;
+      box-shadow:0 4px 14px rgba(0,0,0,0.08);
+    }
+
+    h2{ color:var(--green1); }
+
+    .secao{
+      background:#e6ffe6;
+      padding:18px;
+      border-radius:10px;
+      border:1px solid #b6ffb6;
+      margin-bottom:22px;
+    }
+
+    /* MODAL */
+    #modalLogin{
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.55);
+      display:none;
+      justify-content:center;
+      align-items:center;
+      z-index:500;
+    }
+    .modal-content{
+      width:350px;
+      background:white;
+      text-align:center;
+      padding:25px;
+      border-radius:10px;
+    }
+    .modal-content input{
+      width:100%;
+      padding:10px;
+      margin-top:12px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+    .modal-content button{
+      padding:12px;
+      width:100%;
+      background:var(--green1);
+      color:white;
+      border:none;
+      border-radius:8px;
+      margin-top:15px;
+      cursor:pointer;
+    }
+    .closeBtn{
+      float:right;
+      cursor:pointer;
+      font-size:20px;
+      color:#444;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Guia do Morador</h1>
+  <p>Regras, horários, boas práticas e orientações essenciais do condomínio The Way</p>
+</header>
+
+<nav>
+  <div class="nav-container">
+    <div class="nav-left">
+      <a href="index.html">Início</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="reclamacoes.html">Reclamações</a>
+      <a href="comunicados.html">Comunicados</a>
+      <a href="guiadomorador.html">Guia do Morador</a>
+    </div>
+    <div class="nav-right">
+      <button id="btnLogin" onclick="abrirLogin()">Login</button>
+      <span id="userArea"></span>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <h2>Regras Gerais</h2>
+  <div class="secao">
+    <p>• É proibido fazer barulho entre 22:00 e 08:00.</p>
+    <p>• Obras e reformas são permitidas somente das 09:00 às 17:00.</p>
+    <p>• Áreas comuns devem ser preservadas e utilizadas conforme sua finalidade.</p>
+  </div>
+
+  <h2>Pets no Condomínio</h2>
+  <div class="secao">
+    <p>• Pets devem permanecer com coleira ou guia nas áreas comuns, livres somente no Espaço Pet.</p>
+    <p>• Donos devem recolher os dejetos de seus animais.</p>
+    <p>• Animais agressivos devem usar focinheira.</p>
+  </div>
+
+  <h2>Uso de Áreas Comuns</h2>
+  <div class="secao">
+    <p>• Salão de festas e o Espaço Gourmet devem ser reservados com pelo menos 24h de antecedência.</p>
+    <p>• Piscina: permitido apenas com traje adequado e <strong>PROIBIDO</strong> a entrada de visitantes.</p>
+    <p>• Academia: horário de abertura às 06:00. Horário de fechamento às 22:00.</p>
+  </div>
+
+  <h2>Segurança</h2>
+  <div class="secao">
+    <p>• Entrada de visitantes e convidados somente com RG.</p>
+    <p>• Não permita a entrada de desconhecidos sem autorização.</p>
+    <p>• Problemas estruturais devem ser comunicados imediatamente.</p>
+  </div>
+
+</div>
+
+<!-- POP-UP LOGIN -->
+<div id="modalLogin">
+  <div class="modal-content">
+    <span class="closeBtn" onclick="fecharLogin()">×</span>
+    <h3>Entrar</h3>
+
+    <input id="nome" type="text" placeholder="Seu nome completo">
+    <input id="email" type="email" placeholder="Seu e-mail">
+
+    <button onclick="logar()">Entrar</button>
+    <p id="msg" style="color:red;margin-top:10px;font-weight:bold;"></p>
+  </div>
+</div>
+
+<script>
+function abrirLogin(){ document.getElementById("modalLogin").style.display="flex"; }
+function fecharLogin(){ document.getElementById("modalLogin").style.display="none"; }
+
+function logar(){
+  let nome=document.getElementById("nome").value.trim();
+  let email=document.getElementById("email").value.trim();
+  let msg=document.getElementById("msg");
+
+  if(!nome || !email){
+    msg.textContent="Preencha todos os campos!";
+    return;
+  }
+
+  // ✅ VERIFICAR FORMATO DO EMAIL
+  let regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!regexEmail.test(email)){
+    msg.textContent = "Digite um e-mail válido!";
+    return;
+  }
+
+  localStorage.setItem("usuario_nome", nome);
+  localStorage.setItem("usuario_email", email);
+
+  // contador de logins
+  let contador = Number(localStorage.getItem("contador_logins") || 0) + 1;
+  localStorage.setItem("contador_logins", contador);
+
+  atualizarContador();
+
+  msg.style.color="green";
+  msg.textContent="Login realizado!";
+
+  setTimeout(()=>{
+    fecharLogin();
+    mostrarUsuario();
+  },800);
+}
+
+
+function mostrarUsuario(){
+  const nome=localStorage.getItem("usuario_nome");
+  if(nome){
+    document.getElementById("btnLogin").style.display="none";
+    document.getElementById("userArea").innerHTML=`Olá, <strong>${nome}</strong>`;
+    const btn=document.createElement("button");
+    btn.textContent="Sair";
+    btn.onclick=logout;
+    document.querySelector(".nav-right").appendChild(btn);
+  }
+}
+
+function logout(){
+  localStorage.removeItem("usuario_nome");
+  localStorage.removeItem("usuario_email");
+  location.reload();
+}
+
+mostrarUsuario();
+</script>
+
+</body>
+</html>
